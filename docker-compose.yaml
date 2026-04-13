@@ -1,0 +1,32 @@
+services:
+  ros2_jazzy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jetson-thor-ros2:jazzy
+    container_name: ros2_jazzy
+
+    network_mode: host
+    ipc: host
+    privileged: true
+    runtime: nvidia
+
+    stdin_open: true
+    tty: true
+
+    environment:
+      TZ: Asia/Seoul
+      LANG: en_US.UTF-8
+      LANGUAGE: en_US:en
+      LC_ALL: en_US.UTF-8
+      ROS_DOMAIN_ID: 0
+      RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+
+    volumes:
+      - ./ros2_ws:/root/ros2_ws
+      - /etc/localtime:/etc/localtime:ro
+
+    working_dir: /root
+    command: /bin/bash
